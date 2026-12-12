@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Literal
 
@@ -33,7 +33,7 @@ class TransactionBase(BaseModel):
         default=None, max_length=255, description="Optional human-redable memo or note"
     )
     transaction_date: datetime = Field(
-        ...,
+        default_factory=lambda: datetime.now(timezone.utc),
         description="UTC timestamp when the transaction occurred",
     )
     category_id: uuid.UUID = Field(

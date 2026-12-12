@@ -29,6 +29,7 @@ htmlcov/
 !.vscode/settings.json
 !.vscode/launch.json
 .idea/
+.history/
 
 # Database / Containers
 *.sqlite3
