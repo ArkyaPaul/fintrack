@@ -49,7 +49,7 @@ class BudgetUpdate(BaseModel):
     )
     year: int | None = Field(
         default=None,
-        ge=2000,
+        ge=2020,
         le=2100,
     )
 
@@ -81,7 +81,7 @@ class BudgetProgressResponse(BudgetResponse):
     )
     year: int = Field(
         ...,
-        ge=2000,
+        ge=2020,
         le=2100,
     )
     spent_amount: Decimal = Field(
