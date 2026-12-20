@@ -79,7 +79,7 @@ export default function TransactionsPage() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex flex-col gap-0.5">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100">
+          <h1 className="text-3xl font-bold tracking-tight text-emerald-400">
             Transactions
           </h1>
           <p className=" text-slate-500">
