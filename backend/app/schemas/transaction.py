@@ -52,6 +52,7 @@ class TransactionCreate(TransactionBase):
 
 
 class TransactionUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     amount: Decimal | None = Field(
         default=None,
         gt=0,

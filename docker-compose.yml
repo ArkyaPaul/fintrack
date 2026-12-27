@@ -58,6 +58,8 @@ services:
     command: >
       sh -c "alembic upgrade head &&
              uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - ./backend:/app
 
   # 4. Celery Worker (reuses the built image)
   worker:
@@ -84,12 +86,15 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    volumes:
+      - ./backend:/app
     command: celery -A app.tasks.celery_app.celery_app worker --loglevel=info
 
   # 5. Celery Beat Scheduler
   beat:
     image: fintrack-app:latest
     container_name: fintrack_beat
+    user: root
     restart: unless-stopped
     environment:
       - PROJECT_NAME=FinTrack
@@ -112,8 +117,9 @@ services:
     command: >
       celery -A app.tasks.celery_app.celery_app beat
       --loglevel=info
-      --schedule=/var/lib/celery/celerybeat-schedule
+      --schedule=/var/lib/celery/fintrack-beat-v2
     volumes:
+      - ./backend:/app
       - celerybeat_data:/var/lib/celery
   
   #6. Frontend (React) served by Nginx
