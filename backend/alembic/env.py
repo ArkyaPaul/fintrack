@@ -18,6 +18,13 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
+
+from app.models.user import User
+from app.models.transaction import Transaction
+from app.models.category import Category
+from app.models.budget import Budget
+from app.models.recurring_transactions import RecurringTransaction
+
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,

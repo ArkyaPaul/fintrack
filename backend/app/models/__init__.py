@@ -3,5 +3,6 @@ from app.models.budget import Budget
 from app.models.category import Category
 from app.models.transaction import Transaction
 from app.models.user import RefreshToken, User
+from app.models.recurring_transactions import RecurringTransaction
 
-__all__ = ["Base", "Budget", "Category", "RefreshToken", "Transaction", "User"]
+__all__ = ["Base", "Budget", "Category", "RefreshToken", "Transaction", "User", "RecurringTransaction"]
