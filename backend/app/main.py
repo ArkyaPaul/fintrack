@@ -1,14 +1,30 @@
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from slowapi.errors import RateLimitExceeded
-from slowapi.middleware import SlowAPIMiddleware
-
+from slowapi.errors import RateLimitExceeded # type: ignore
+from slowapi.middleware import SlowAPIMiddleware # type: ignore
+from app.tasks.recurring import process_due_transactions
+import logging
 from app.api.v1 import api_router
 from app.core.config import settings
 from app.core.limiter import limiter
+from contextlib import asynccontextmanager
 
-app = FastAPI()
+logger = logging.getLogger(__name__)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("Application starting. Triggering recurring transactions task.")
+
+    try:
+        process_due_transactions.delay()
+        logger.info("Recurring transactions task queued successfully.")
+    except Exception:
+        logger.exception("Failed to queue recurring transactions task.")
+
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 app.state.limiter = limiter
 

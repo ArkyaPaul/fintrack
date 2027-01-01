@@ -15,7 +15,7 @@ celery_app.conf.update(
     task_track_started=True,
     result_expires=86400,
     # Explicitly register task modules by string so Celery imports them safely
-    imports=["app.tasks.export_task"],
+    imports=["app.tasks.export_task","app.tasks.recurring"],
     
     timezone="Asia/Kolkata",
     enable_utc=True,
